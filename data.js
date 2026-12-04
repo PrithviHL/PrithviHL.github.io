@@ -341,7 +341,7 @@ export const JOURNEY = [
   {
     when: "Jan 2023 – Jun 2023",
     title: "Machine Learning Engineer Intern",
-    org: "YBI Foundation, Delhi",
+    org: "YBI Foundation",
     text: "Machine learning engineering internship.",
   },
   {
