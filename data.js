@@ -347,7 +347,7 @@ export const JOURNEY = [
   {
     when: "2019 – 2023",
     title: "B.E. Information Science and Engineering",
-    org: "Visvesvaraya Technological University, Bengaluru",
+    org: "Visvesvaraya Technological University",
     text: "Undergraduate degree in information science and engineering.",
   },
 ];
