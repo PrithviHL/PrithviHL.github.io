@@ -1,4 +1,4 @@
-import { CATEGORIES, CERTIFICATIONS, JOURNEY, PROFILE, PROJECTS, SKILLS } from "./data.js";
+import { CATEGORIES, CERTIFICATIONS, JOURNEY, PROFILE, PROJECTS, SKILLS } from "./data.js?v=20261203-ybi";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
