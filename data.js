@@ -339,7 +339,7 @@ export const JOURNEY = [
     text: "Automated 120+ Salesforce test workflows and kept releases from breaking.",
   },
   {
-    when: "2022 – 2023",
+    when: "Jan 2023 – Jun 2023",
     title: "Machine Learning Engineer Intern",
     org: "YBI Foundation, Delhi",
     text: "Machine learning engineering internship.",
