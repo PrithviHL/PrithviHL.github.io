@@ -22,7 +22,7 @@ export const PROFILE = {
   stats: [
     { value: 94, suffix: "%", label: "accuracy detecting heart conditions" },
     { value: 120, suffix: "+", label: "Salesforce test workflows automated" },
-    { value: 5, suffix: "", label: "projects you can try today" },
+    { value: 6, suffix: "", label: "projects you can try today" },
   ],
   links: {
     linkedin: "https://www.linkedin.com/in/prithvihl/",
@@ -72,6 +72,32 @@ export const PROJECTS = [
       evaluation: "https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md",
       demo: "https://leavenow-prithvihl.onrender.com",
       code: "https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/tree/feature/streamlit-containers",
+    },
+  },
+  {
+    id: "ride-along",
+    title: "Ride Along",
+    category: "systems",
+    accent: "#30c099",
+    tagline: "Find a ride or offer an open seat",
+    summary:
+      "A carpool board with route and date search, driver-approved seat requests, and private profile photos.",
+    details:
+      "Drivers post trips with open seats and a suggested cost. Passengers enter their pickup location, destination, and departure date to find rides and request a seat. Drivers review a passenger’s profile photo and message before deciding. The app releases contact details after acceptance and uses a DynamoDB transaction to update the request and reserve the seat together.",
+    highlights: [
+      "Search requires a pickup location, destination, and departure date",
+      "Drivers choose which requests to accept",
+      "Profile photos are required and stored in a private S3 bucket",
+      "Contact details are shared after acceptance",
+    ],
+    metrics: [
+      { value: "3", label: "required ride search fields" },
+      { value: "3", label: "DynamoDB tables for profiles, rides, and requests" },
+    ],
+    stack: ["Node.js", "Express", "DynamoDB", "Amazon S3", "Render"],
+    flow: ["Search by route and date", "Send a seat request", "Driver reviews and decides", "Reserve seat and share contact details"],
+    links: {
+      demo: "https://ride-along-rabh.onrender.com/",
     },
   },
   {
