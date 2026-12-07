@@ -185,49 +185,14 @@ const modal = $("#modal");
 const panel = $("#modal-panel");
 let lastFocus = null;
 
-function flowSvg(steps, vertical) {
-  const n = steps.length;
-  const nodeW = vertical ? 260 : 164;
-  const nodeH = 62;
-  if (vertical) {
-    const gap = 36;
-    const W = 320;
-    const H = n * nodeH + (n - 1) * gap;
-    const x = (W - nodeW) / 2;
-    const ys = steps.map((_, i) => i * (nodeH + gap));
-    const path = `M${W / 2} ${nodeH / 2} L${W / 2} ${ys[n - 1] + nodeH / 2}`;
-    return svgBody(W, H, path, steps.map((s, i) => [x, ys[i]]), nodeW, nodeH, steps);
-  }
-  const W = 960;
-  const H = nodeH + 20;
-  const step = (W - nodeW) / (n - 1);
-  const pos = steps.map((_, i) => [i * step, 10]);
-  const path = `M${nodeW / 2} ${10 + nodeH / 2} L${pos[n - 1][0] + nodeW / 2} ${10 + nodeH / 2}`;
-  return svgBody(W, H, path, pos, nodeW, nodeH, steps);
-}
-
-function svgBody(W, H, path, pos, nodeW, nodeH, steps) {
-  const packets = reducedMotion
-    ? ""
-    : [0, 1, 2]
-        .map(
-          (k) =>
-            `<circle class="packet" r="5"><animateMotion dur="3s" begin="${k}s" repeatCount="indefinite" path="${path}"/></circle>`,
-        )
-        .join("");
-  const nodes = steps
-    .map(
-      // Position on the outer group; the entrance animation on the inner one
-      // (a CSS transform would otherwise replace the SVG translate).
-      (s, i) => `<g transform="translate(${pos[i][0]} ${pos[i][1]})"><g class="node" style="--i:${i}">
-        <rect width="${nodeW}" height="${nodeH}" rx="14"/>
-        <text class="step" x="14" y="22">0${i + 1}</text>
-        <text x="14" y="44">${esc(s)}</text>
-      </g></g>`,
-    )
-    .join("");
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Architecture: ${esc(steps.join(" → "))}">
-    <path class="wire" d="${path}"/>${packets}${nodes}</svg>`;
+function flowSteps(steps) {
+  return `<ol class="flow" role="list" aria-label="Architecture steps" style="--steps:${steps.length}">
+    ${steps.map((label, i) => `
+      <li class="node" style="--i:${i}">
+        <span class="step" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+        <span class="node-label">${esc(label)}</span>
+      </li>`).join("")}
+  </ol>`;
 }
 
 function linkButtons(p) {
@@ -244,7 +209,6 @@ function openProject(id, push = true) {
   const p = PROJECTS.find((x) => x.id === id);
   if (!p) return;
   lastFocus = document.activeElement;
-  const vertical = innerWidth < 720;
   panel.style.setProperty("--accent", p.accent);
   panel.innerHTML = `
     <button class="modal-close" data-close aria-label="Close">×</button>
@@ -263,8 +227,7 @@ function openProject(id, push = true) {
     </section>
     <section class="m-section">
       <h3>How it flows</h3>
-      <div class="flow">${flowSvg(p.flow, vertical)}</div>
-      <p class="flow-caption">Data moves left to right through each stage.</p>
+      ${flowSteps(p.flow)}
     </section>
     <section class="m-section">
       <h3>Highlights</h3>
@@ -274,7 +237,6 @@ function openProject(id, push = true) {
       <h3>Stack</h3>
       <div class="chips">${p.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>
     </section>`;
-  if (vertical) $(".flow-caption", panel).textContent = "Data moves top to bottom through each stage.";
   modal.hidden = false;
   document.body.style.overflow = "hidden";
   panel.scrollTop = 0;
