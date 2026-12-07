@@ -920,33 +920,57 @@ main,
 
 /* animated architecture flow */
 .flow {
-  --flow-gap: clamp(12px, 2vw, 30px);
-  --wire-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  --flow-gap: clamp(14px, 2.2vw, 34px);
+  --wire-color: color-mix(in srgb, var(--accent) 56%, transparent);
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
   gap: var(--flow-gap);
   list-style: none;
   margin: 0;
-  border-radius: 18px;
+  padding: 32px 18px 38px;
   border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 48% 100%, color-mix(in srgb, var(--accent) 16%, #090d1c), #080b16 70%);
+}
+.flow::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18% -30% -65%;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 24px 24px,
-    rgba(0, 0, 0, 0.25);
-  padding: 26px 18px;
+    linear-gradient(0deg, #a8bbe421 1px, transparent 1px) 0 0 / 29px 29px,
+    linear-gradient(90deg, #a8bbe421 1px, transparent 1px) 0 0 / 29px 29px;
+  transform: perspective(240px) rotateX(38deg);
+  mask-image: linear-gradient(transparent 22%, #000 66%);
 }
 .flow .node {
   position: relative;
   display: grid;
-  align-content: center;
-  gap: 6px;
   min-width: 0;
-  padding: 12px;
-  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  perspective: 540px;
+}
+.flow .node-face {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 9px;
+  min-width: 0;
+  padding: 13px 11px 15px;
+  border: 1px solid color-mix(in srgb, var(--accent) 64%, #291e3b);
   border-radius: 14px;
-  background: rgba(12, 16, 31, 0.95);
-  animation: node-in 0.6s var(--ease) both;
-  animation-delay: calc(var(--i) * 160ms + 200ms);
+  background:
+    linear-gradient(157deg, color-mix(in srgb, var(--accent) 21%, #1b2240), #10162b 58%),
+    #11182f;
+  box-shadow:
+    inset 0 1px #d1dafa39,
+    0 5px 0 color-mix(in srgb, var(--accent) 40%, #12172a),
+    0 10px 18px #02050a94;
+  animation: flow-rise 640ms var(--ease) backwards;
+  animation-delay: calc(var(--i) * 105ms);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
 }
 .flow .node-label {
   min-width: 0;
@@ -955,73 +979,89 @@ main,
   overflow-wrap: anywhere;
 }
 .flow .step {
-  color: var(--accent);
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  min-height: 24px;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  border-radius: 7px;
+  color: color-mix(in srgb, var(--accent) 79%, white);
+  background: color-mix(in srgb, var(--accent) 11%, #0d1326);
   font: 600 12px var(--mono);
 }
 .flow .node:not(:last-child)::after {
   content: "";
   position: absolute;
-  top: 50%;
-  left: calc(100% + 1px);
+  top: calc(50% - 1px);
+  left: 100%;
   width: var(--flow-gap);
-  border-top: 2px dashed var(--wire-color);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--wire-color);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--accent) 42%, transparent);
 }
 .flow .node:not(:last-child)::before {
+  --signal-x: calc(var(--flow-gap) - 7px);
+  --signal-y: 0px;
   content: "";
   position: absolute;
   z-index: 1;
-  top: calc(50% - 2px);
-  left: calc(100% + 1px);
-  width: 6px;
-  height: 6px;
+  top: calc(50% - 3.5px);
+  left: 100%;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
-  animation: flow-packet 2s linear infinite;
-  animation-delay: calc(var(--i) * -240ms);
+  background: color-mix(in srgb, var(--accent) 26%, white);
+  box-shadow: 0 0 5px white, 0 0 13px var(--accent);
+  opacity: 0;
+  animation: flow-signal 1.65s linear 2 both;
+  animation-delay: calc(520ms + var(--i) * 230ms);
 }
-@keyframes flow-packet {
-  from { opacity: 0; }
-  20%, 80% { opacity: 1; }
-  to {
+@keyframes flow-signal {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  5% { opacity: 1; }
+  17% { opacity: 1; }
+  22%, 100% {
     opacity: 0;
-    transform: translateX(calc(var(--flow-gap) - 6px));
+    transform: translate3d(var(--signal-x), var(--signal-y), 0);
   }
 }
-@keyframes node-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
+@keyframes flow-rise {
+  from { opacity: 0; transform: translateY(14px) rotateX(19deg) scale(0.96); }
+  to { opacity: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .flow .node:hover .node-face {
+    transform: translateY(-4px) rotateX(5deg);
+    box-shadow:
+      inset 0 1px #d1dafa5c,
+      0 6px 0 color-mix(in srgb, var(--accent) 51%, #12172a),
+      0 11px 22px color-mix(in srgb, var(--accent) 30%, transparent);
   }
 }
 @media (max-width: 720px) {
   .flow {
-    --flow-gap: 22px;
+    --flow-gap: 24px;
     grid-template-columns: minmax(0, 1fr);
+    padding: 20px 16px 24px;
+  }
+  .flow .node-face {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 11px;
   }
   .flow .node:not(:last-child)::after {
-    top: calc(100% + 1px);
-    left: 50%;
-    width: 0;
+    top: 100%;
+    left: calc(50% - 1px);
+    width: 2px;
     height: var(--flow-gap);
-    border-top: 0;
-    border-left: 2px dashed var(--wire-color);
   }
   .flow .node:not(:last-child)::before {
-    top: calc(100% + 1px);
-    left: calc(50% - 2px);
-    animation-name: flow-packet-vertical;
-  }
-}
-@keyframes flow-packet-vertical {
-  from { opacity: 0; }
-  20%, 80% { opacity: 1; }
-  to {
-    opacity: 0;
-    transform: translateY(calc(var(--flow-gap) - 6px));
+    --signal-x: 0px;
+    --signal-y: calc(var(--flow-gap) - 7px);
+    top: 100%;
+    left: calc(50% - 3.5px);
   }
 }
 

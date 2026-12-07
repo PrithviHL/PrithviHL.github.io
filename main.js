@@ -189,8 +189,10 @@ function flowSteps(steps) {
   return `<ol class="flow" role="list" aria-label="Architecture steps" style="--steps:${steps.length}">
     ${steps.map((label, i) => `
       <li class="node" style="--i:${i}">
-        <span class="step" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
-        <span class="node-label">${esc(label)}</span>
+        <div class="node-face">
+          <span class="step" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+          <span class="node-label">${esc(label)}</span>
+        </div>
       </li>`).join("")}
   </ol>`;
 }
