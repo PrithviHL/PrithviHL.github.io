@@ -9,8 +9,8 @@ export const CHAT_ENDPOINT = new URLSearchParams(location.search).get("chat") ==
   : PRODUCTION_ENDPOINT;
 
 export const SUGGESTIONS = [
-  "What does Prithvi work on?",
-  "Tell me about the Aventusoft role",
-  "Which project is the most impressive?",
-  "Is Prithvi open to relocation?",
+  "What do you work on?",
+  "Tell me about your Aventusoft role",
+  "Which project are you most proud of?",
+  "Are you open to relocation?",
 ];

@@ -1,9 +1,9 @@
 // "Ask about Prithvi" chat widget. Talks to the chatbot Lambda; see config.js.
-import { CHAT_ENDPOINT, SUGGESTIONS } from "./config.js?v=20261213-chat";
+import { CHAT_ENDPOINT, SUGGESTIONS } from "./config.js?v=20261214-chat";
 
 const STORE = "prithvi-chat-v1";
 const GREETING =
-  "Hi! I'm an AI assistant that knows about Prithvi's experience, projects, skills and education. What would you like to know?";
+  "Hi, I'm Prithvi! Well, an AI version of me. Ask me anything about my experience, projects, skills or education.";
 
 if (CHAT_ENDPOINT) init();
 
@@ -17,9 +17,9 @@ function init() {
     <button class="chat-launch" type="button" aria-expanded="false" aria-controls="chat-panel">
       <span class="chat-launch-dot" aria-hidden="true"></span><span>Ask about Prithvi</span>
     </button>
-    <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat about Prithvi" hidden>
+    <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with Prithvi" hidden>
       <header class="chat-head">
-        <div><b>Ask about Prithvi</b><small>AI answers from Prithvi's portfolio, resume and notes</small></div>
+        <div><b>Chat with Prithvi</b><small>An AI version of me, answering from my portfolio, resume and notes</small></div>
         <button class="chat-icon" type="button" data-act="reset" title="Start over" aria-label="Start a new conversation">↺</button>
         <button class="chat-icon" type="button" data-act="close" title="Close" aria-label="Close chat">✕</button>
       </header>
@@ -27,10 +27,10 @@ function init() {
       <div class="chat-suggest"></div>
       <form class="chat-form">
         <label class="sr-only" for="chat-input">Your question</label>
-        <input id="chat-input" name="q" autocomplete="off" maxlength="500" placeholder="Ask anything about Prithvi…" />
+        <input id="chat-input" name="q" autocomplete="off" maxlength="500" placeholder="Ask me anything…" />
         <button type="submit" aria-label="Send">➤</button>
       </form>
-      <p class="chat-foot">AI can make mistakes. Verify important details with Prithvi.</p>
+      <p class="chat-foot">AI can make mistakes. For anything important, email me at prithvihlnew@gmail.com.</p>
     </section>`;
   document.body.append(root);
 
