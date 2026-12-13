@@ -1,5 +1,5 @@
 // "Ask about Prithvi" chat widget. Talks to the chatbot Lambda; see config.js.
-import { CHAT_ENDPOINT, SUGGESTIONS } from "./config.js?v=20261211-chat";
+import { CHAT_ENDPOINT, SUGGESTIONS } from "./config.js?v=20261213-chat";
 
 const STORE = "prithvi-chat-v1";
 const GREETING =
@@ -135,12 +135,23 @@ function typing() {
 // Builds text nodes and links without innerHTML, so answers can't inject markup.
 function linkify(text) {
   const nodes = [];
-  const re = /(https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+|\*\*[^*]+\*\*)/g;
+  const re = /(\[[^\]\n]+\]\((?:https?:\/\/|mailto:)[^)\s]+\)|https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+|\*\*[^*]+\*\*)/g;
   let last = 0;
   for (const m of text.matchAll(re)) {
     if (m.index > last) nodes.push(document.createTextNode(text.slice(last, m.index)));
     let tok = m[0];
-    if (tok.startsWith("**")) {
+    const md = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
+    if (md) {
+      // Markdown link: [label](url) → clickable label.
+      const a = document.createElement("a");
+      a.textContent = md[1];
+      a.href = md[2];
+      if (a.href.startsWith("http")) {
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
+      nodes.push(a);
+    } else if (tok.startsWith("**")) {
       const b = document.createElement("strong");
       b.textContent = tok.slice(2, -2);
       nodes.push(b);
