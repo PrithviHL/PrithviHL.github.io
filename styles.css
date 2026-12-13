@@ -27,6 +27,9 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  /* Nothing may widen the page sideways on phones (body's overflow-x alone
+     doesn't stop mobile browsers from growing the layout viewport). */
+  overflow-x: clip;
 }
 body {
   margin: 0;

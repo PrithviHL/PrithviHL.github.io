@@ -368,6 +368,9 @@ $("#certs").innerHTML = CERTIFICATIONS.map((c) => `<span class="cert">${esc(c)}<
     }
     requestAnimationFrame(loop);
   };
+  // Re-place tags when the box changes size (phone rotation, window resize),
+  // even while the sphere is off-screen, so stale positions can't widen the page.
+  addEventListener("resize", draw);
   draw();
   loop();
 }
