@@ -1,5 +1,5 @@
 // "Ask about Prithvi" chat widget. Talks to the chatbot Lambda; see config.js.
-import { CHAT_ENDPOINT, SUGGESTIONS } from "./config.js?v=20261214-chat";
+import { CHAT_ENDPOINT, SUGGESTIONS } from "./config.js?v=20261214-chat2";
 
 const STORE = "prithvi-chat-v1";
 const GREETING =
@@ -19,7 +19,7 @@ function init() {
     </button>
     <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with Prithvi" hidden>
       <header class="chat-head">
-        <div><b>Chat with Prithvi</b><small>An AI version of me, answering from my portfolio, resume and notes</small></div>
+        <div><b>Chat with Prithvi</b></div>
         <button class="chat-icon" type="button" data-act="reset" title="Start over" aria-label="Start a new conversation">↺</button>
         <button class="chat-icon" type="button" data-act="close" title="Close" aria-label="Close chat">✕</button>
       </header>
