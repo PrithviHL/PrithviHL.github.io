@@ -107,6 +107,40 @@ export const PROJECTS = [
     },
   },
   {
+    id: "portfolio-chatbot",
+    title: "Ask about Prithvi",
+    category: "llm",
+    accent: "#8f7cff",
+    art: "retrieval-orbit",
+    tagline: "Grounded in my own notes",
+    summary:
+      "A retrieval-grounded chatbot that answers questions about my work, using BM25 over my portfolio and notes, served from AWS Lambda with Groq.",
+    details:
+      "Ask it anything about my projects, experience or skills. Each question goes to an AWS Lambda Function URL that ranks 52 knowledge sections with BM25 and sends only the best few to a Groq model, with rules to answer strictly from that knowledge and say so when it doesn’t know. The function picks the best currently available Groq model every hour and falls back to a smaller one when rate-limited. The portfolio section of the knowledge is generated from this site’s own data, so the bot and the page never disagree. Questions it can’t answer are logged to CloudWatch, showing what to add next.",
+    note:
+      "Answer time comes from 3 live requests to a warm function on December 14, 2026; it is a spot check, not a load test. The knowledge base is kept private because it holds resume and transcript details.",
+    highlights: [
+      "52 knowledge sections from 6 Markdown files, ranked with BM25 plus stemming and synonyms",
+      "Each prompt is capped at 8 sections and 9,000 characters (about 2–3k tokens) to stay within Groq’s free tier",
+      "Chooses the best currently available Groq model hourly and falls back to a smaller one if rate-limited or retired",
+      "Grounding rules: answers only from its knowledge and never invents numbers, dates or employers",
+      "Abuse protection: origin check, 20 questions per visitor per 10 minutes, 500-character questions, last 6 turns only",
+      "Unanswered questions logged to CloudWatch (30-day retention) to guide what to add",
+      "Knowledge regenerated from this site’s data.js and synced to a private S3 bucket with one command",
+      "Deploy script creates the S3 bucket, IAM role, Lambda and public URL; 11 unit tests",
+    ],
+    metrics: [
+      { value: "52", label: "knowledge sections · BM25 sends at most 8 per question" },
+      { value: "1.0–1.5 s", label: "answer time · 3 live requests, warm" },
+      { value: "20", label: "questions per visitor per 10 minutes · abuse limit" },
+    ],
+    stack: ["AWS Lambda", "Groq", "BM25", "Node.js", "Amazon S3", "CloudWatch", "AWS IAM"],
+    flow: ["Visitor asks a question", "Origin and rate-limit checks", "BM25 picks relevant sections", "Groq answers from them only", "Unanswered questions logged"],
+    links: {
+      demo: "https://prithvihl.github.io/#chat",
+    },
+  },
+  {
     id: "codeatlas",
     title: "CodeAtlas",
     category: "llm",

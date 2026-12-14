@@ -1,4 +1,4 @@
-import { CATEGORIES, CERTIFICATIONS, JOURNEY, PROFILE, PROJECTS, SKILLS } from "./data.js?v=20261214-ride-along";
+import { CATEGORIES, CERTIFICATIONS, JOURNEY, PROFILE, PROJECTS, SKILLS } from "./data.js?v=20261214-chatbot";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -114,6 +114,15 @@ const initials = (t) =>
 
 const isLive = (p) => !!p.links.demo;
 
+// Optional per-project 3D art, drawn with CSS 3D transforms.
+// "retrieval-orbit": knowledge cards circle a chat bubble and light up in
+// turn, like BM25 picking sections for an answer.
+function artHtml(kind, cls) {
+  if (kind !== "retrieval-orbit") return "";
+  const cards = Array.from({ length: 6 }, (_, i) => `<span class="ro-card" style="--i:${i}"><i></i><i></i><i></i></span>`).join("");
+  return `<div class="${cls} ro" aria-hidden="true"><div class="ro-stage"><div class="ro-ring">${cards}</div><div class="ro-bubble"><b></b><b></b><b></b></div></div></div>`;
+}
+
 $("#filters").innerHTML = CATEGORIES.map((c) => {
   const n = c.id === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.category === c.id).length;
   return `<button role="tab" data-filter="${c.id}" aria-selected="${c.id === "all"}">${esc(c.label)}<span class="count">${n}</span></button>`;
@@ -126,6 +135,7 @@ $("#project-grid").innerHTML = PROJECTS.map(
       <span class="pcard-icon">${esc(initials(p.title))}</span>
       <span class="badge${isLive(p) ? " live" : ""}">${isLive(p) ? "Live demo" : esc(CATEGORIES.find((c) => c.id === p.category).label)}</span>
     </div>
+    ${artHtml(p.art, "pcard-art")}
     <h3>${esc(p.title)}</h3>
     <p class="tagline">${esc(p.tagline)}</p>
     <p class="summary">${esc(p.summary)}</p>
@@ -215,6 +225,7 @@ function openProject(id, push = true) {
   panel.innerHTML = `
     <button class="modal-close" data-close aria-label="Close">×</button>
     <header class="m-head">
+      ${artHtml(p.art, "m-art")}
       <p class="tagline">${esc(p.tagline)}</p>
       <h2 id="modal-title">${esc(p.title)}</h2>
       <p>${esc(p.details)}</p>

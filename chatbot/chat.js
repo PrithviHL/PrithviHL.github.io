@@ -54,6 +54,12 @@ function init() {
   };
 
   launch.addEventListener("click", () => open(panel.hidden));
+  // Links ending in #chat (such as the chatbot's project card) open the chat.
+  const openFromHash = () => {
+    if (location.hash === "#chat" && panel.hidden) open(true);
+  };
+  addEventListener("hashchange", openFromHash);
+  openFromHash();
   root.querySelector('[data-act="close"]').addEventListener("click", () => open(false));
   root.querySelector('[data-act="reset"]').addEventListener("click", () => {
     history = [];
