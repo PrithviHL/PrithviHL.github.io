@@ -58,3 +58,7 @@ The current card presents 127 tests, 1,296 generated walking-oracle pairs, and 1
 ## Ride Along updated — December 14, 2026
 
 The Ride Along card and detail panel now cover the AWS design and testing work. Searches use date-partitioned DynamoDB indexes (3 tables, 3 indexes, 1–3 partitions per search, no scans), seats are reserved in transactions, and contact details are shared only while a request is accepted and the ride is on. Each pull request runs 41 unit tests and 30 Playwright checks on three screen sizes, and the first run of an on-demand Claude Code QA agent found 6 bugs, all fixed with regression tests. The code repository is private, so the card links only to the live demo.
+
+## Ask about Prithvi added — December 14, 2026
+
+The portfolio's own chatbot is now a featured project, next to Ride Along. It is the first card with its own 3D art: a CSS-3D "retrieval orbit" of knowledge cards circling a chat bubble, which stays still for visitors who prefer reduced motion. Its numbers come from the chatbot's code (52 knowledge sections, at most 8 sent per question, 20 questions per visitor per 10 minutes) and a spot check of 3 live answers (1.0–1.5 s). Links ending in `#chat` now open the chat window, so the card's demo button opens the bot directly.
