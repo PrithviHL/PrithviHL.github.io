@@ -1,4 +1,4 @@
-import { CATEGORIES, CERTIFICATIONS, JOURNEY, PROFILE, PROJECTS, SKILLS } from "./data.js?v=20261206-ride-along";
+import { CATEGORIES, CERTIFICATIONS, JOURNEY, PROFILE, PROJECTS, SKILLS } from "./data.js?v=20261214-ride-along";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

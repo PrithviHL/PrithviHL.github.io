@@ -50,3 +50,7 @@ The project card and detail flow now describe bundled Gainesville OSM walking A*
 ## Current LeaveNow verification — November 18, 2026
 
 The current card presents 127 tests, 1,296 generated walking-oracle pairs, and 120 generated real-feed searches. Details report 2,428 candidate journeys and zero invariant failures without implying measured forecast accuracy. [Versioned evidence](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) includes the at-stop buffer exception, exact-trip tracking, live destination provenance, camera preservation, raw runs, local latency, hosted memory samples and older baseline metrics. The synchronized [JSON snapshot](metrics/leavenow.json) keeps version and scope attached to every number.
+
+## Ride Along updated — December 14, 2026
+
+The Ride Along card and detail panel now cover the AWS design and testing work. Searches use date-partitioned DynamoDB indexes (3 tables, 3 indexes, 1–3 partitions per search, no scans), seats are reserved in transactions, and contact details are shared only while a request is accepted and the ride is on. Each pull request runs 41 unit tests and 30 Playwright checks on three screen sizes, and the first run of an on-demand Claude Code QA agent found 6 bugs, all fixed with regression tests. The code repository is private, so the card links only to the live demo.
