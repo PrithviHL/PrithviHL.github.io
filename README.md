@@ -62,3 +62,7 @@ The Ride Along card and detail panel now cover the AWS design and testing work. 
 ## Ask about Prithvi added — December 14, 2026
 
 The portfolio's own chatbot is now a featured project, next to Ride Along. It is the first card with its own 3D art: a CSS-3D "retrieval orbit" of knowledge cards circling a chat bubble, which stays still for visitors who prefer reduced motion. Its numbers come from the chatbot's code (52 knowledge sections, at most 8 sent per question, 20 questions per visitor per 10 minutes) and a spot check of 3 live answers (1.0–1.5 s). Links ending in `#chat` now open the chat window, so the card's demo button opens the bot directly.
+
+## Project card art — December 14, 2026
+
+Six featured cards (LeaveNow, Ride Along, CodeAtlas, Spanscope, SayWatt, RoleCraft) now show the same animated 3D art as their GitHub profile cards, beside the title and larger in the detail panel. The files in `assets/art/` are exported from the profile repo with `python3 scripts/build_assets.py --art-dir ../PrithviHL.github.io/assets/art`. Re-run that after changing a profile card's art. Ask about Prithvi keeps its CSS-3D retrieval orbit. The SVG art is hidden for visitors who prefer reduced motion, because SVG animations can't be paused from CSS.
