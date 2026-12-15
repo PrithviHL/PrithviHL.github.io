@@ -45,6 +45,7 @@ export const PROJECTS = [
     title: "LeaveNow",
     category: "systems",
     accent: "#ff9f43",
+    art: "assets/art/leavenow-gainesville.svg",
     tagline: "The right bus. The simpler trip.",
     summary:
       "Live Gainesville RTS trip planner: 972 stops, direct and one-transfer trips, live bus tracking and missed-bus alerts.",
@@ -79,6 +80,7 @@ export const PROJECTS = [
     title: "Ride Along",
     category: "systems",
     accent: "#30c099",
+    art: "assets/art/ride-along.svg",
     tagline: "Find a ride or offer an open seat",
     summary:
       "A carpool board on AWS with driver-approved seat requests, private contact sharing, and an AI agent that hunts for bugs.",
@@ -145,6 +147,7 @@ export const PROJECTS = [
     title: "CodeAtlas",
     category: "llm",
     accent: "#19c48a",
+    art: "assets/art/codeatlas.svg",
     tagline: "Ask a codebase. Check the source.",
     summary:
       "AST-aware Q&A over public GitHub repositories, with complete function/class evidence and commit-pinned citations.",
@@ -177,6 +180,7 @@ export const PROJECTS = [
     title: "Spanscope",
     category: "llm",
     accent: "#4c8dff",
+    art: "assets/art/spanscope.svg",
     tagline: "Live observability for LLM apps",
     summary:
       "Ingests OpenTelemetry GenAI traces and shows latency, errors and cost per model in real time, with a one-click incident simulator.",
@@ -207,6 +211,7 @@ export const PROJECTS = [
     title: "SayWatt",
     category: "systems",
     accent: "#ff5c8a",
+    art: "assets/art/tinyml.svg",
     tagline: "Say it. It switches. Offline voice control on a $5 chip",
     note: "I know this isn't a complex or a really cool project, but it is a simple solution for an offline command system that you can incorporate in your house to turn off lights, open and close blinds and similar actions without an internet connection.",
     summary:
@@ -239,6 +244,7 @@ export const PROJECTS = [
     title: "RoleCraft",
     category: "systems",
     accent: "#32c9a4",
+    art: "assets/art/rolecraft.svg",
     tagline: "Local Word resume tailoring and hiring outreach",
     summary:
       "Upload an editable DOCX, add a job description and hiring-team names, and get one ZIP with a tailored Word resume, outreach drafts, and review notes.",

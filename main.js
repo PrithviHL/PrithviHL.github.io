@@ -1,4 +1,4 @@
-import { CATEGORIES, CERTIFICATIONS, JOURNEY, PROFILE, PROJECTS, SKILLS } from "./data.js?v=20261214-chatbot";
+import { CATEGORIES, CERTIFICATIONS, JOURNEY, PROFILE, PROJECTS, SKILLS } from "./data.js?v=20261214-card-art";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -114,10 +114,14 @@ const initials = (t) =>
 
 const isLive = (p) => !!p.links.demo;
 
-// Optional per-project 3D art, drawn with CSS 3D transforms.
-// "retrieval-orbit": knowledge cards circle a chat bubble and light up in
-// turn, like BM25 picking sections for an answer.
+// Optional per-project 3D art. Most projects use the animated SVG from their
+// GitHub profile card (assets/art/, exported by the profile repo's
+// build_assets.py --art-dir). "retrieval-orbit" is drawn with CSS 3D:
+// knowledge cards circle a chat bubble and light up in turn, like BM25
+// picking sections for an answer.
 function artHtml(kind, cls) {
+  if (!kind) return "";
+  if (kind.endsWith(".svg")) return `<img class="${cls} art-img" src="${kind}" alt="" aria-hidden="true" loading="lazy" decoding="async">`;
   if (kind !== "retrieval-orbit") return "";
   const cards = Array.from({ length: 6 }, (_, i) => `<span class="ro-card" style="--i:${i}"><i></i><i></i><i></i></span>`).join("");
   return `<div class="${cls} ro" aria-hidden="true"><div class="ro-stage"><div class="ro-ring">${cards}</div><div class="ro-bubble"><b></b><b></b><b></b></div></div></div>`;
@@ -130,7 +134,7 @@ $("#filters").innerHTML = CATEGORIES.map((c) => {
 
 $("#project-grid").innerHTML = PROJECTS.map(
   (p, i) => `
-  <button class="pcard" data-id="${p.id}" data-cat="${p.category}" style="--accent:${p.accent};--d:${i % 3}" data-reveal aria-label="Open ${esc(p.title)} project details">
+  <button class="pcard${p.art ? " has-art" : ""}" data-id="${p.id}" data-cat="${p.category}" style="--accent:${p.accent};--d:${i % 3}" data-reveal aria-label="Open ${esc(p.title)} project details">
     <div class="pcard-top">
       <span class="pcard-icon">${esc(initials(p.title))}</span>
       <span class="badge${isLive(p) ? " live" : ""}">${isLive(p) ? "Live demo" : esc(CATEGORIES.find((c) => c.id === p.category).label)}</span>

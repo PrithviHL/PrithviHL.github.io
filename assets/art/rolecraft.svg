@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="122" height="122" viewBox="339 68 122 122" aria-hidden="true">
+<g transform="translate(399 127)" aria-hidden="true">
+  <ellipse cx="0" cy="39" rx="54" ry="12" fill="#080c1a" opacity=".65"/>
+  <path d="M-53 25 7-7 56 11-3 45Z" fill="#211e3e" stroke="#9085e9" stroke-opacity=".46"/>
+  <path d="M-53 25-3 45 56 11v7L-3 52l-50-20Z" fill="#100f26"/>
+  <path d="M-43 10 8-19 46-5-5 25Z" fill="#423762" stroke="#9085e9" stroke-opacity=".7"/>
+  <path d="M-43 10-5 25 46-5v5L-5 30l-38-15Z" fill="#282146"/>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0;0 0" keyTimes="0;0.37;0.75;1" dur="4.6s" repeatCount="indefinite"/>
+    <path d="M-38-5 12-34 42-23 42-14-5 12Z" fill="#75598f"/>
+    <path d="M-38-8 12-37 33-29 43-17-5 10Z" fill="#d7c6ef" stroke="#9085e9" stroke-opacity=".75"/>
+    <path d="M33-29 31-21 43-17Z" fill="#9a7fbd"/>
+    <path d="M-24-7 10-27M-17-3 15-22M-10 0 21-17" stroke="#514a76" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-30-4 30-27" stroke="#e8b764" stroke-width="1.8" stroke-linecap="round" opacity="0">
+      <animate attributeName="d" values="M-30-4 30-27;M-8 6 41-16;M-30-4 30-27" dur="4.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;.9;0;0" keyTimes="0;.16;.50;.75;1" dur="4.6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g transform="translate(41 25)">
+    <circle r="11" fill="#46344e" stroke="#e8b764" stroke-width="1.2"/>
+    <path d="m-4 0 3 3 5-6" fill="none" stroke="#e8b764" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle r="11" fill="none" stroke="#e8b764" opacity="0">
+      <animate attributeName="r" values="11;11;19;19" keyTimes="0;.63;.9;1" dur="4.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;.8;0;0" keyTimes="0;.61;.64;.9;1" dur="4.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</g>
+</svg>
