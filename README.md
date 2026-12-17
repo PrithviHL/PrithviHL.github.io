@@ -66,3 +66,7 @@ The portfolio's own chatbot is now a featured project, next to Ride Along. It is
 ## Project card art — December 14, 2026
 
 Six featured cards (LeaveNow, Ride Along, CodeAtlas, Spanscope, SayWatt, RoleCraft) now show the same animated 3D art as their GitHub profile cards, beside the title and larger in the detail panel. The files in `assets/art/` are exported from the profile repo with `python3 scripts/build_assets.py --art-dir ../PrithviHL.github.io/assets/art`. Re-run that after changing a profile card's art. Ask about Prithvi keeps its CSS-3D retrieval orbit. The SVG art is hidden for visitors who prefer reduced motion, because SVG animations can't be paused from CSS.
+
+## Ride Along chat — December 17, 2026
+
+The Ride Along card and detail panel now describe the in-app chat that replaced contact sharing. Once a driver accepts a rider, the two can message each other privately, and the app no longer asks for phone numbers or emails. A chat is deleted when the ride is cancelled or the rider withdraws or is removed, and it closes 12 hours after departure. Each pull request now runs 46 unit tests and 33 Playwright checks (79 in total).
