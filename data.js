@@ -99,7 +99,7 @@ export const PROJECTS = [
       "Transactions reserve seats atomically, so simultaneous requests can’t overbook a ride",
       "Private driver–rider chat that opens only after the driver accepts and deletes itself when the ride ends; no phone numbers or emails collected",
       "Phone-first UI: one-tap popular trips from campus, search on the first screen, and an accessible info tooltip that works with hover, tap and keyboard",
-      "My rides and Requests split into Upcoming / Past / Cancelled and To reply / Accepted / Closed filters with counts, soonest trip first, and a badge for requests waiting on a reply",
+      "Filters with counts, soonest trip first: the My rides tab has Upcoming / Past / Cancelled, the Requests tab has To reply / Accepted / Closed, with a badge on the Requests tab for requests waiting on a reply",
       "Password reset with one-time recovery codes stored as scrypt hashes; 10 failed sign-ins per account and 100 attempts per network every 15 minutes",
       "Scan-free DynamoDB design: each search reads 3–5 date partitions of one index, then ranks in memory",
       "82 unit tests + 45 Playwright checks on desktop, phone and 360 px screens for every pull request, with accessibility scans and seeded random “monkey” testing",
