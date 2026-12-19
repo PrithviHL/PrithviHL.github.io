@@ -70,3 +70,7 @@ Six featured cards (LeaveNow, Ride Along, CodeAtlas, Spanscope, SayWatt, RoleCra
 ## Ride Along chat — December 17, 2026
 
 The Ride Along card and detail panel now describe the in-app chat that replaced contact sharing. Once a driver accepts a rider, the two can message each other privately, and the app no longer asks for phone numbers or emails. A chat is deleted when the ride is cancelled or the rider withdraws or is removed, and it closes 12 hours after departure. Each pull request now runs 46 unit tests and 33 Playwright checks (79 in total).
+
+## Ride Along matching — December 19, 2026
+
+The Ride Along card and detail panel now describe ride matching. Riders pick towns from 17,112 US places (GeoNames), and search ranks rides as the same route, nearby (both ends within 25 miles), on the way (a detour of up to 25 miles for the driver), or farther away (up to 50 miles, only when few rides match). On a benchmark of 272 rides between 17 Florida cities searched from real Florida towns, it finds 98–100% of usable nearby and on-the-way rides, against 0% for the old text search, with no wrong-direction matches; the riders are simulated, which the panel says. Ranked search over 5,000 rides takes 3.1 ms at p95 on the in-memory store. The panel also adds password reset with one-time recovery codes, and each pull request now runs 82 unit tests and 39 Playwright checks (121 in total).
