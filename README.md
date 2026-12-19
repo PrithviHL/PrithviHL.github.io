@@ -74,3 +74,7 @@ The Ride Along card and detail panel now describe the in-app chat that replaced 
 ## Ride Along matching — December 19, 2026
 
 The Ride Along card and detail panel now describe ride matching. Riders pick towns from 17,112 US places (GeoNames), and search ranks rides as the same route, nearby (both ends within 25 miles), on the way (a detour of up to 25 miles for the driver), or farther away (up to 50 miles, only when few rides match). On a benchmark of 272 rides between 17 Florida cities searched from real Florida towns, it finds 98–100% of usable nearby and on-the-way rides, against 0% for the old text search, with no wrong-direction matches; the riders are simulated, which the panel says. Ranked search over 5,000 rides takes 3.1 ms at p95 on the in-memory store. The panel also adds password reset with one-time recovery codes, and each pull request now runs 82 unit tests and 39 Playwright checks (121 in total).
+
+## Ride Along UI polish — December 19, 2026
+
+The Ride Along panel adds a highlight for the phone-first UI: one-tap popular trips from Gainesville, search visible on the first screen, and an info tooltip that opens on hover, tap or keyboard focus. Each pull request now runs 82 unit tests and 42 Playwright checks (124 in total).
