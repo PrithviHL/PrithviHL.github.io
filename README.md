@@ -78,3 +78,7 @@ The Ride Along card and detail panel now describe ride matching. Riders pick tow
 ## Ride Along UI polish — December 19, 2026
 
 The Ride Along panel adds a highlight for the phone-first UI: one-tap popular trips from Gainesville, search visible on the first screen, and an info tooltip that opens on hover, tap or keyboard focus. Each pull request now runs 82 unit tests and 42 Playwright checks (124 in total).
+
+## Ride Along filters — December 19, 2026
+
+A new Ride Along highlight covers the My rides and Requests filters: Upcoming / Past / Cancelled and To reply / Accepted / Closed, each with a count, the soonest trip first, and a badge on the Requests tab for requests waiting on a reply. Each pull request now runs 82 unit tests and 45 Playwright checks (127 in total).
