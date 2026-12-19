@@ -35,6 +35,10 @@ python3 -m http.server 8000
 Then open http://localhost:8000. (Opening `index.html` directly won't work,
 because browsers block ES modules from `file://`.)
 
+## LeaveNow pre-launch release — December 19, 2026
+
+The LeaveNow card and details now add the one-tap live example, the Amazon DynamoDB usage log (within the always-free tier, never trips or locations) and password-reset help. Card metrics: 203 automated tests, 3.1× more trips with one-transfer routing (47 vs 15 of 60 searches), and 93.8% server line coverage. The re-run real-timetable check found 0 timing-rule failures across 2,436 candidate trips; routing is 16 ms median / 69 ms p95. [Release evidence](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [JSON snapshot](metrics/leavenow.json).
+
 ## LeaveNow December release — December 14, 2026
 
 The LeaveNow card and details now cover missed-bus detection with a "Did you get on?" check and riding mode, timetable times for buses parked at their first stop, the stop-by-stop trip list, road-following live bus lines, email accounts (Amazon Cognito), saved places, leave reminders, home-screen install and accessibility support. Card metrics: 181 automated tests, 3.1× more trips with one-transfer routing, and 92.8% server line coverage. November 18 feed-run figures stay labelled with their date. [Release evidence](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [JSON snapshot](metrics/leavenow.json).
