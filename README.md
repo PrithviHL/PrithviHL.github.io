@@ -37,7 +37,7 @@ because browsers block ES modules from `file://`.)
 
 ## LeaveNow pre-launch release — December 19, 2026
 
-The LeaveNow card and details now add the one-tap live example, the Amazon DynamoDB usage log (within the always-free tier, never trips or locations) and password-reset help. Card metrics: 203 automated tests, 3.1× more trips with one-transfer routing (47 vs 15 of 60 searches), and 93.8% server line coverage. The re-run real-timetable check found 0 timing-rule failures across 2,436 candidate trips; routing is 16 ms median / 69 ms p95. [Release evidence](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [JSON snapshot](metrics/leavenow.json).
+The LeaveNow card and details now add the one-tap live example, the Amazon DynamoDB usage log (within the always-free tier, never trips or locations) and password-reset help, plus a home-screen tip and a dark loading screen. An end-to-end test of every feature on the live site found six issues, all fixed with regression tests before launch. Card metrics: 218 automated tests, 3.1× more trips with one-transfer routing (47 vs 15 of 60 searches), and 93.8% server line coverage. The re-run real-timetable check found 0 timing-rule failures across 2,436 candidate trips; routing is 16 ms median / 69 ms p95. [Release evidence](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [JSON snapshot](metrics/leavenow.json).
 
 ## LeaveNow December release — December 14, 2026
 
