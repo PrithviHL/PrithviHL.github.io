@@ -86,3 +86,7 @@ The Ride Along panel adds a highlight for the phone-first UI: one-tap popular tr
 ## Ride Along filters — December 19, 2026
 
 A new Ride Along highlight covers the My rides and Requests filters: Upcoming / Past / Cancelled and To reply / Accepted / Closed, each with a count, the soonest trip first, and a badge on the Requests tab for requests waiting on a reply. Each pull request now runs 82 unit tests and 45 Playwright checks (127 in total).
+
+## Ride Along installable app — December 19, 2026
+
+A new Ride Along highlight covers the installable web app: students can add it to their home screen and open it full screen with its own icon, Android and desktop Chrome get an Install button, and an offline page shows when there's no connection. The service worker never caches rides, chats or account data. Each pull request now runs 82 unit tests and 51 Playwright checks (133 in total).
