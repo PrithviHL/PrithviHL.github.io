@@ -50,7 +50,7 @@ export const PROJECTS = [
     summary:
       "Live Gainesville RTS trip planner: 972 stops, direct and one-transfer trips, live bus tracking, missed-bus alerts and a one-tap live example.",
     details:
-      "Plan direct or one-transfer Gainesville trips from the official GTFS timetable, then follow the exact bus live every five seconds. Walking routes use local A* over a bundled OpenStreetMap network. When the bus leaves your stop, the app asks whether you got on: Yes tracks the bus to your get-off stop, No switches you to the next best option. Buses still parked at the start of their route keep timetable times instead of early live guesses. A stop-by-stop list shows every walk, stop, transfer and arrival time. New to Gainesville? Try a live example picks a bus that is about 10 minutes from a stop right now and fills in the whole trip. Sign in with Google or an email account (Amazon Cognito, with password reset), save Home/Work and recent places, get a leave-now reminder, and install it to your home screen. Usage is recorded in Amazon DynamoDB (people, visits, searches and daily totals, never trips or locations) on fixed capacity inside the always-free tier. The December 19 pre-launch check passed 203 automated tests with 93.8% server line coverage; 120 real-timetable searches checked 2,436 candidate journeys and 4,905 walking routes with zero timing-rule failures, routing in 16 ms median and 69 ms p95, and live searches answered in 1.4–2.6 s. These validate calculation correctness; observed arrival-error and walking-accuracy metrics remain unmeasured.",
+      "Plan direct or one-transfer Gainesville trips from the official GTFS timetable, then follow the exact bus live every five seconds. Walking routes use local A* over a bundled OpenStreetMap network. When the bus leaves your stop, the app asks whether you got on: Yes tracks the bus to your get-off stop, No switches you to the next best option. Buses still parked at the start of their route keep timetable times instead of early live guesses. A stop-by-stop list shows every walk, stop, transfer and arrival time. New to Gainesville? Try a live example picks a bus that is about 10 minutes from a stop right now and fills in the whole trip. Sign in with Google or an email account (Amazon Cognito, with password reset), save Home/Work and recent places, get a leave-now reminder, and add it to your home screen from a built-in tip; a dark loading screen shows while it starts. Usage is recorded in Amazon DynamoDB (people, visits, searches and daily totals, never trips or locations) on fixed capacity inside the always-free tier. Before launch, a hands-on end-to-end test of every feature on the live site found six issues (among them the tracked bus vanishing before \"Did you get on?\", an email sign-out error page and next-day times without a day), all fixed the same evening with regression tests. The December 19 pre-launch check passed 218 automated tests with 93.8% server line coverage; 120 real-timetable searches checked 2,436 candidate journeys and 4,905 walking routes with zero timing-rule failures, routing in 16 ms median and 69 ms p95, and live searches answered in 1.4–2.6 s. These validate calculation correctness; observed arrival-error and walking-accuracy metrics remain unmeasured.",
     highlights: [
       "27 routes, 972 stops, 3,321 GTFS trips and 89,517 stop-times",
       "One-transfer routing: 3.1× more trips found than direct-only (47/60 vs 15/60)",
@@ -60,13 +60,14 @@ export const PROJECTS = [
       "Timetable times for buses parked at their first stop",
       "Stop-by-stop trip list with expandable stops, walks and transfers",
       "OSM walking A*: 171,202 vertices and 190,432 segments",
-      "Google or email (Amazon Cognito) sign-in with password reset, saved places, reminders, home-screen install",
+      "Google or email (Amazon Cognito) sign-in with password reset, saved places, reminders, one-tap home-screen tip",
       "Usage log in Amazon DynamoDB within the always-free tier; never stores trips or locations",
-      "203 tests, 93.8% server line coverage; 0 timing-rule failures across 2,436 real-timetable trips",
+      "End-to-end test on the live site: 6 issues found, all fixed with regression tests before launch",
+      "218 tests, 93.8% server line coverage; 0 timing-rule failures across 2,436 real-timetable trips",
       "Routing 16 ms median / 69 ms p95; Docker on Render, Kubernetes CI",
     ],
     metrics: [
-      { value: "203", label: "automated tests passed · Dec 19 release" },
+      { value: "218", label: "automated tests passed · Dec 19 release" },
       { value: "3.1×", label: "more trips found with one-transfer routing" },
       { value: "93.8%", label: "server line coverage" },
     ],
