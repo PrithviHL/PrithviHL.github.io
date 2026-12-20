@@ -35,6 +35,10 @@ python3 -m http.server 8000
 Then open http://localhost:8000. (Opening `index.html` directly won't work,
 because browsers block ES modules from `file://`.)
 
+## LeaveNow launch release — December 20, 2026
+
+The LeaveNow card and details now add a phone-first layout (an account menu behind ⋮, a shorter planner, saved and recent places shown when a box is tapped) and the launch check: every button was tapped at iPhone size, plus the smallest phones and tablets, and the 12 issues found were all fixed with regression tests. Among them: 12-hour AM/PM times in Depart at / Arrive by, ticket times that no longer break "9:55 / AM" on phones, a filled star once a place is saved, and rider-friendly messages when live bus data is unavailable. Card metrics: 226 automated tests (121 Node + 105 Python) and 93.7% server line coverage. [Release evidence](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [JSON snapshot](metrics/leavenow.json).
+
 ## LeaveNow pre-launch release — December 19, 2026
 
 The LeaveNow card and details now add the one-tap live example, the Amazon DynamoDB usage log (within the always-free tier, never trips or locations) and password-reset help, plus a home-screen tip and a dark loading screen. An end-to-end test of every feature on the live site found six issues, all fixed with regression tests before launch. Card metrics: 218 automated tests, 3.1× more trips with one-transfer routing (47 vs 15 of 60 searches), and 93.8% server line coverage. The re-run real-timetable check found 0 timing-rule failures across 2,436 candidate trips; routing is 16 ms median / 69 ms p95. [Release evidence](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [JSON snapshot](metrics/leavenow.json).
