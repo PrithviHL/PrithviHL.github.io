@@ -98,3 +98,7 @@ A new Ride Along highlight covers the installable web app: students can add it t
 ## Ride Along launch polish — December 20, 2026
 
 The Ride Along entry now describes the launch layout: four tabs (Find rides, My rides, Riders, My trips) that turn into a bottom bar on phones, an account menu under the profile photo, and a stacked From / To / Date search. A full tap-through on iPhone, Android and 320 px screens led to phone fixes: no keyboard popping up on its own, a clear profile step (name and photo) before posting or requesting, and a confirm before giving up an accepted seat. Each pull request now runs 82 unit tests and 63 Playwright checks (145 in total).
+
+## Ride Along feedback — December 20, 2026
+
+A new Ride Along highlight covers in-app feedback: **Send feedback** in the photo menu lets people report a problem, suggest an idea or say something else. It's saved under the same pseudonymous hash as the other events, never the username, is limited to 5 an hour, and the app tells people if it couldn't be saved. Each pull request now runs 83 unit tests and 66 Playwright checks (149 in total).
