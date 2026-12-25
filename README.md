@@ -35,6 +35,10 @@ python3 -m http.server 8000
 Then open http://localhost:8000. (Opening `index.html` directly won't work,
 because browsers block ES modules from `file://`.)
 
+After changing `main.js`, `data.js` or `chatbot/chat.js`, also change its `?v=`
+tag where it is loaded, so returning visitors get the new file instead of a
+cached one.
+
 ## LeaveNow launch release — December 20, 2026
 
 The LeaveNow card and details now add a phone-first layout (an account menu behind ⋮, a shorter planner, saved and recent places shown when a box is tapped) and the launch check: every button was tapped at iPhone size, plus the smallest phones and tablets, and the 12 issues found were all fixed with regression tests. Among them: 12-hour AM/PM times in Depart at / Arrive by, ticket times that no longer break "9:55 / AM" on phones, a filled star once a place is saved, and rider-friendly messages when live bus data is unavailable. Card metrics: 226 automated tests (121 Node + 105 Python) and 93.7% server line coverage. [Release evidence](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [JSON snapshot](metrics/leavenow.json).
