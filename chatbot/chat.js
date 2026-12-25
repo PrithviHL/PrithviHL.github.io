@@ -30,7 +30,7 @@ function init() {
         <input id="chat-input" name="q" autocomplete="off" maxlength="500" placeholder="Ask me anything…" />
         <button type="submit" aria-label="Send">➤</button>
       </form>
-      <p class="chat-foot">AI can make mistakes. For anything important, email me at prithvihlnew@gmail.com.</p>
+      <p class="chat-foot">AI can make mistakes. For anything important, email me at prithviusanew@gmail.com.</p>
     </section>`;
   document.body.append(root);
 

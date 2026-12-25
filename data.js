@@ -27,7 +27,7 @@ export const PROFILE = {
   links: {
     linkedin: "https://www.linkedin.com/in/prithvihl/",
     github: "https://github.com/PrithviHL",
-    email: "mailto:prithvihlnew@gmail.com",
+    email: "mailto:prithviusanew@gmail.com",
     instagram: "https://instagram.com/prithvi_gowda_001",
   },
 };
