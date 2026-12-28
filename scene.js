@@ -156,12 +156,14 @@ const VERT = /* glsl */ `
     p.xz = mat2(cos(swirl * 0.35), -sin(swirl * 0.35), sin(swirl * 0.35), cos(swirl * 0.35)) * p.xz;
     p += 0.05 * vec3(sin(uTime * 0.8 + aRand * 40.0), cos(uTime * 0.7 + aRand * 31.0), sin(uTime * 0.6 + aRand * 23.0));
     // Heartbeat: a shell expanding from the centre pushes points outward and lights them up.
+    // Kept gentle, and faded in and out, so it never reads as a flash (photosensitive visitors).
     float d = length(p);
     float w = exp(-pow((d - uPulse) * 2.4, 2.0));
+    w *= smoothstep(0.0, 1.5, uPulse) * (1.0 - smoothstep(5.5, 8.2, uPulse));
     p += normalize(p + 1e-4) * w * 0.22;
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
-    gl_PointSize = uSize * (0.55 + aRand * 0.9) * (1.0 + w * 1.6) * uPixelRatio / -mv.z;
+    gl_PointSize = uSize * (0.55 + aRand * 0.9) * (1.0 + w * 0.5) * uPixelRatio / -mv.z;
     vGlow = w;
     vRand = aRand;
   }
@@ -180,8 +182,8 @@ const FRAG = /* glsl */ `
     if (r > 0.5) discard;
     float a = smoothstep(0.5, 0.0, r);
     a *= a;
-    vec3 col = mix(mix(uC1, uC2, vRand), uC3, clamp(vGlow * 1.2, 0.0, 1.0));
-    gl_FragColor = vec4(col * (1.0 + vGlow * 1.4), a * (0.5 + vGlow * 0.5) * uAlpha);
+    vec3 col = mix(mix(uC1, uC2, vRand), uC3, vGlow * 0.65);
+    gl_FragColor = vec4(col * (1.0 + vGlow * 0.15), a * (0.5 + vGlow * 0.12) * uAlpha);
   }
 `;
 

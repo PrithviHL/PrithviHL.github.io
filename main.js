@@ -12,7 +12,7 @@ const finePointer = matchMedia("(pointer: fine)").matches;
 // ---------------------------------------------------------------------------
 const sections = $$("main > section");
 let scene = null;
-import("./scene.js")
+import("./scene.js?v=20261227-soft-pulse")
   .then(({ startScene }) => {
     scene = startScene($("#scene"), sections, { reducedMotion });
   })
