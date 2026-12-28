@@ -35,7 +35,7 @@ python3 -m http.server 8000
 Then open http://localhost:8000. (Opening `index.html` directly won't work,
 because browsers block ES modules from `file://`.)
 
-After changing `main.js`, `data.js` or `chatbot/chat.js`, also change its `?v=`
+After changing `main.js`, `scene.js`, `data.js` or `chatbot/chat.js`, also change its `?v=`
 tag where it is loaded, so returning visitors get the new file instead of a
 cached one.
 
